@@ -1,0 +1,13 @@
+# Raw datasets & archives
+KuaiRand-1K/
+*.csv
+*.tar.gz
+*.zip
+
+# Python & IDE clutter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+~$*
