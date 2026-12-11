@@ -3,6 +3,7 @@ KuaiRand-1K/
 *.csv
 *.tar.gz
 *.zip
+Case-study.docx
 
 # Python & IDE clutter
 __pycache__/
