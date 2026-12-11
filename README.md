@@ -1,26 +1,4 @@
-### 1. What We Did in Phase 1 & What It Changed
 
-Phase 1 focused on **fixing foundations, edge cases, metric accuracy, and figure layout** before adding heavier models or realistic network traces:
-
-* **Continuous Timeline & Data Audit (Task 1):** Previously, rolling features were computed separately inside each split, which could drop early test interactions or lose user history across the train-to-test boundary. Phase 1 stitches the chronological train and test logs per user before applying `.shift(1)` (still strictly looking backward in time so zero future labels leak), removes exact duplicate events, drops cold-start first rows lacking history, and prints an explicit row-count audit.
-* **Short-Video Edge Case & Honest Metric Naming (Task 2):** Deep prefetching previously used `min(0.8 * dur_s, 15.0)`, which gave videos shorter than `3.75 s` less than `3.0 s` of buffer and made the Naive baseline show a `3.42%` stall rate instead of `0.00%`. Phase 1 enforces at least the `3.0 s` dead-zone buffer (capped by video length and `15.0 s`), separates **Consumed Data (MB)** from **Wasted Data (MB)**, and renames the stall metric to **Prefetch-Shortfall Proxy (%)** until full playback/network simulation in Phase 3.
-* **Figure & Metric Labelling Fixes (Task 3):** Figure 1 now reports **PR-AUC** (`average_precision_score`) on the Precision-Recall curve rather than ROC-AUC (while ROC-AUC stays in the benchmark table), Figure 2 moves the legend above the bars so it does not overlap the `theta = 0.80` bar, and Figure 3 uses `bbox_inches="tight"` so the title is not clipped.
-
----
-
-### 2. Do You Need to Keep the First File?
-
-**No—you do not need to keep the old script (`traintestds.py` / `casestudyml.py`) once `phase1_validated.py` runs and matches your needs.**
-
-* You can **delete** the old script and old `paper_figures/` folder (or keep them in a temporary backup folder until you verify `phase1_validated.py` runs cleanly).
-* In Git, you only care about keeping your **current working code** and **cleanest generated outputs**—old prototype scripts just create clutter.
-* Note that in your initial `README.md`, the script was named `traintestds.py` while earlier it was called `casestudyml.py` and in Phase 1 `phase1_validated.py`. Pick **one** canonical filename (for example, `casestudyml.py` or `phase1_validated.py`) and make sure your `README.md` and run command match it.
-
----
-
-### 3. Updated `README.md`
-
-Below is an updated `README.md` aligned with the Phase 1 changes and file layout (`phase1_validated.py` and `paper_figures_phase1/`). *(Once you run `phase1_validated.py`, replace the `[Run phase1_validated.py to populate]` placeholders in the tables with your printed Phase 1 terminal values.)*
 
 ```markdown
 # Predictive Multi-Video Prefetching: Optimization for Network-Resilient Short-Form Streaming
