@@ -4,6 +4,7 @@ KuaiRand-1K/
 *.tar.gz
 *.zip
 Case-study.docx
+casestudy.py
 
 # Python & IDE clutter
 __pycache__/
